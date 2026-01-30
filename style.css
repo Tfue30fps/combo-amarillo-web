@@ -1,0 +1,322 @@
+:root {
+    --amarillo: #FFD200; /* Amarillo vibrante para el combo */
+    --negro: #1A1A1A;    /* Negro profundo para fondos y textos */
+    --gris-fondo: #f4f4f4; /* Fondo claro para secciones */
+    --gris-claro: #ececec; /* Para detalles sutiles */
+}
+
+body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--gris-fondo);
+    color: #333;
+}
+
+/* Header */
+header {
+    background: var(--negro);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 5px solid var(--amarillo);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.main-logo { height: 75px; border-radius: 50%; }
+
+nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+nav ul li { margin-left: 30px; }
+nav a {
+    color: var(--amarillo);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+nav a:hover { color: white; }
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1549194388-2469d59ec39c?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 55vh; /* Un poco más de altura */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    box-shadow: inset 0 -10px 15px rgba(0,0,0,0.3);
+}
+
+.hero-overlay {
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 4rem; /* Título más grande */
+    color: var(--amarillo);
+    margin: 0;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-top: 15px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+.btn-cta {
+    background: var(--amarillo);
+    color: var(--negro);
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.btn-cta:hover {
+    background: white;
+    color: var(--negro);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* General Sections */
+section { padding: 90px 20px; text-align: center; }
+.container { max-width: 1100px; margin: 0 auto; }
+h2 {
+    font-size: 3rem; /* Títulos de sección más grandes */
+    margin-bottom: 60px;
+    color: var(--negro);
+    position: relative;
+    padding-bottom: 15px;
+}
+h2::after {
+    content: '';
+    width: 80px; /* Línea más larga */
+    height: 5px; /* Línea más gruesa */
+    background: var(--amarillo);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 3px;
+}
+
+/* Staff Section (Perfiles) */
+.staff-section { background: var(--gris-claro); }
+.staff-container {
+    display: grid; /* Usamos grid para una mejor adaptabilidad */
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); /* 380px para que las cards sean grandes */
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column; /* Apilar imagen y texto en móvil */
+    background: white;
+    border-radius: 18px; /* Bordes más suaves */
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15); /* Sombra más pronunciada */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+.profile-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+
+.profile-card img {
+    width: 100%; /* Imágenes cubriendo todo el ancho */
+    height: 380px; /* Imágenes más altas */
+    object-fit: cover;
+    border-bottom: 8px solid var(--amarillo);
+}
+
+/* Estilo para tu perfil como Gerente */
+.manager {
+    border: 3px solid var(--amarillo);
+    background: #fffdf0; /* Un fondo ligeramente diferente */
+    box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    transform: scale(1.02); /* Un poco más grande para destacar */
+}
+.manager:hover { transform: translateY(-10px) scale(1.03); }
+
+.profile-info { padding: 35px; }
+.tag {
+    background: var(--amarillo);
+    color: var(--negro);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: inline-block; /* Para que el fondo solo cubra el texto */
+    margin-bottom: 10px;
+}
+.profile-info h3 {
+    font-size: 2.3rem; /* Títulos de perfil más grandes */
+    margin: 15px 0 8px;
+    color: var(--negro);
+}
+.profile-info p {
+    font-size: 1.15rem; /* Texto de descripción más legible */
+    line-height: 1.7;
+    color: #555;
+}
+
+/* Cooperativa Details */
+.coop-details { background: white; }
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.item {
+    background: var(--gris-claro);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: left;
+    border-left: 6px solid var(--amarillo);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+.item h4 { font-size: 1.6rem; color: var(--negro); margin-bottom: 15px; }
+.item p { font-size: 1.05rem; line-height: 1.7; color: #444; }
+
+/* Services Section */
+.services-section { background: var(--negro); color: white; }
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.service-card {
+    background: var(--gris); /* Fondo oscuro para las tarjetas de servicio */
+    padding: 30px;
+    border-radius: 12px;
+    border-bottom: 5px solid var(--amarillo);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+.service-card:hover { transform: translateY(-5px); }
+.service-card h3 { font-size: 1.8rem; color: var(--amarillo); margin-bottom: 15px; }
+.service-card p { font-size: 1rem; line-height: 1.6; color: #ccc; }
+
+/* Video Promocional */
+.video-promo-section { background: white; }
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 900px; /* Ancho máximo del video */
+    margin: 0 auto 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px; /* Bordes redondeados también para el video */
+}
+.video-promo-section p { font-size: 1.2rem; color: #555; }
+
+/* Footer */
+footer { background: #111; color: #999; text-align: center; padding: 30px; font-size: 0.9rem; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header-container { flex-direction: column; }
+    nav ul { margin-top: 15px; }
+    nav ul li { margin: 0 10px; }
+    
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.2rem; }
+
+    h2 { font-size: 2rem; }
+
+    .staff-container { grid-template-columns: 1fr; }
+    .profile-card { flex-direction: column; text-align: center; }
+    .profile-card img { border-right: none; border-bottom: 8px solid var(--amarillo); }
+    .profile-info { padding: 30px; }
+    
+    .info-grid, .services-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .main-logo { height: 60px; }
+    nav ul { flex-wrap: wrap; justify-content: center; }
+    nav ul li { margin: 5px 8px; }
+
+    .hero h1 { font-size: 2rem; }
+    .hero p { font-size: 1rem; }
+    .btn-cta { padding: 12px 25px; font-size: 1rem; }
+
+    .profile-card img { height: 300px; }
+    .profile-info h3 { font-size: 1.8rem; }
+}.social-section {
+    background-color: #1a1a1a;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.social-icon {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.social-icon img {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+}
+
+.social-icon span {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.social-icon:hover {
+    transform: scale(1.2);
+}
+
+/* Colores de marca al pasar el mouse */
+.whatsapp:hover span { color: #25D366; }
+.facebook:hover span { color: #1877F2; }
+.instagram:hover span { color: #E4405F; }
+.youtube:hover span { color: #FF0000; }
